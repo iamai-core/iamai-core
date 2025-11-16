@@ -22,8 +22,12 @@ endif()
 # Enable acceleration
 # option(GGML_CUDA                            "ggml: use CUDA"                                  ON)
 # option(GGML_CUDA_F16                        "ggml: use 16 bit floats for some calculations"   ON)
-# option(GGML_METAL                           "ggml: use Metal"                                 ON)
-# option(GGML_METAL_USE_BF16                  "ggml: use bfloat if available"                   ON)
+
+# Metal acceleration for macOS (Apple Silicon)
+if(APPLE)
+    option(GGML_METAL                           "ggml: use Metal"                                 ON)
+    option(GGML_METAL_USE_BF16                  "ggml: use bfloat if available"                   ON)
+endif()
 
 option(BUILD_SHARED_LIBS "build shared libraries" OFF)
 add_subdirectory(${CMAKE_SOURCE_DIR}/llama.cpp ${CMAKE_BINARY_DIR}/llama.cpp-build)
